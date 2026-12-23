@@ -1,0 +1,17 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  maze-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create 200 random mazes
+        run: |
+          mkdir mazes
+          for seed in $(seq 1 200); do python3 ros2/maze_robot_sim/scripts/make_maze.py 5 $seed > mazes/$seed.txt; done
+      - name: Solve them all without touching a wall
+        run: |
+          g++ -std=c++17 -O2 -Wall tests/test_maze_logic.cpp -o test_maze_logic
+          ./test_maze_logic mazes/*.txt

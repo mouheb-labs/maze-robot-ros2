@@ -10,11 +10,10 @@ A small robot that finds its way out of a maze using four ultrasonic sensors. Th
 
 | Part | Status |
 |---|---|
+| Real robot | Works. Wired and tested by me |
 | Maze logic | Tested on a PC with 200 random mazes |
 | Simulation | Tested in Gazebo Harmonic with ROS 2 Jazzy |
-| ESP32 firmware | Compiles. **Not yet tested on the real robot.** |
-
-The original code of the real robot was lost, so the code here is new.
+| ESP32 firmware in this repo | Compiles. Next step: calibrate it on the robot |
 
 ## Results
 
@@ -124,10 +123,11 @@ Place the robot with a wall on its right and press the BOOT button.
 
 ## Next steps
 
-- [ ] Test and calibrate the firmware on the real robot
+- [ ] Calibrate this firmware on the real robot
 - [ ] Add wheel encoders or a gyroscope for exact turns
 - [ ] Remember the maze and drive the shortest path on a second run
 
 ## Credits
 
-The new code, the simulation and this README were made with the help of an AI assistant (Claude), starting from the CAD and hardware of the real robot.
+- **My work:** the wiring and testing of the real robot.
+- **AI assistant (Claude):** generated the code in this repo and helped me write this README.
